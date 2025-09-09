@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Pick a Card — English Teacher's Day</title>
+<style>
+  :root{
+    --bg1:#eef8ff;
+    --bg2:#e8fff9;
+    --ink:#0f172a;
+    --muted:#64748b;
+
+    --card:#ffffff;
+    --radius:18px;
+    --shadow:0 14px 40px rgba(0,0,0,.10);
+
+    --gold:#d4af37;
+    --ring-blue: rgba(59,130,246,.28);
+    --ring-gold: rgba(212,175,55,.45);
+  }
+
+  *{ box-sizing: border-box; }
+  body{
+    margin:0;
+    font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Ubuntu, Cantarell, "Noto Sans", Helvetica, Arial;
+    color:var(--ink);
+    background: linear-gradient(180deg, var(--bg1), var(--bg2));
+    padding:28px;
+    display:grid;
+    place-items:center;
+  }
+
+  main.card{
+    width:min(980px,100%);
+    display:grid;
+    gap:18px;
+    border:3px solid var(--gold);
+    border-radius:24px;
+    background: var(--card);
+    box-shadow: var(--shadow);
+    padding:24px;
+  }
+
+  header{ text-align:center; display:grid; gap:8px; }
+  h1{ margin:0; font-size:clamp(28px,3vw,40px); }
+  .lede{ margin:0; color:var(--muted); }
+
+  input[name="pick"]{ position:absolute; opacity:0; pointer-events:none; }
+
+  .grid{
+    display:flex; flex-wrap:wrap; gap:18px; justify-content:center;
+    perspective:1200px;
+  }
+
+  .card-choice{
+    width:228px; height:320px;
+    position:relative; cursor:pointer; outline:none;
+  }
+  .card-choice:focus-visible .face{ box-shadow:0 0 0 4px var(--ring-blue), var(--shadow); }
+
+  .inner{
+    position:relative; width:100%; height:100%;
+    transform-style:preserve-3d;
+    transition: transform .7s cubic-bezier(.2,.7,.2,1);
+    border-radius:var(--radius);
+  }
+
+  .face{
+    position:absolute; inset:0; display:grid; place-items:center;
+    backface-visibility:hidden; overflow:hidden; padding:20px;
+    border-radius:var(--radius); transition: box-shadow .25s ease;
+  }
+
+  .front{
+    background: url("Fotos/08_Gothic_Tarot_Card_Border_Design_320.jpg") center/cover no-repeat;
+    border-radius:var(--radius);
+    overflow:hidden; box-shadow:var(--shadow);
+  }
+
+    .badge{
+    display:inline-block;
+    font-size:12px;
+    letter-spacing:.08em;
+    text-transform:uppercase;
+    color:#1f5eff;
+    background:rgba(31,94,255,.10);
+    border:1px solid rgba(31,94,255,.25);
+    padding:6px 10px;
+    border-radius:999px;
+  }
+
+  .back{
+    background: var(--card);
+    transform:rotateY(180deg);
+    text-align:left; display:grid; align-content:start; gap:8px;
+    border:4px solid var(--gold);
+    border-radius:var(--radius);
+    box-sizing:border-box; box-shadow:var(--shadow);
+  }
+  .back h3, .back p{
+    color:var(--gold);
+    text-shadow:0 1px 0 rgba(0,0,0,.10);
+    margin:.3em 0;
+  }
+  .back h3{ margin-top:0; }
+
+  .card-choice:hover .face{ box-shadow:0 0 0 3px rgba(59,130,246,.18), var(--shadow); }
+
+  /* Flip */
+  #c1:checked ~ main.card .grid label[for="c1"] .inner{ transform:rotateY(180deg); }
+  #c2:checked ~ main.card .grid label[for="c2"] .inner{ transform:rotateY(180deg); }
+  #c3:checked ~ main.card .grid label[for="c3"] .inner{ transform:rotateY(180deg); }
+
+  /* Glow azul en el frente */
+  #c1:checked ~ main.card .grid label[for="c1"] .front,
+  #c2:checked ~ main.card .grid label[for="c2"] .front,
+  #c3:checked ~ main.card .grid label[for="c3"] .front{
+    box-shadow:0 0 0 6px var(--ring-blue), var(--shadow);
+  }
+
+  /* Pulsación dorada en el dorso */
+  @keyframes goldPulse{
+    0%   { box-shadow:0 0 0 4px rgba(212,175,55,.25), var(--shadow); }
+    50%  { box-shadow:0 0 0 10px rgba(212,175,55,.55), var(--shadow); }
+    100% { box-shadow:0 0 0 4px rgba(212,175,55,.25), var(--shadow); }
+  }
+  #c1:checked ~ main.card .grid label[for="c1"] .back,
+  #c2:checked ~ main.card .grid label[for="c2"] .back,
+  #c3:checked ~ main.card .grid label[for="c3"] .back{
+    animation: goldPulse 2.4s ease-in-out infinite;
+  }
+
+  footer{ text-align:center; margin-top:20px; font-size:14px; color:var(--muted); }
+
+
+</style>
+</head>
+<body>
+  <!-- Radios -->
+  <input type="radio" name="pick" id="c1" />
+  <input type="radio" name="pick" id="c2" />
+  <input type="radio" name="pick" id="c3" />
+
+  <main class="card" role="article" aria-labelledby="title">
+    <header>
+       <span class="badge" id="badge">Happy Teacher’s Day</span>
+      <h1 id="title">Happy English Teacher's Day, Mari!</h1>
+      <p class="lede">Pick a card ✨.</p>
+    </header>
+
+    <section class="grid" aria-label="Cards">
+      <!-- Card 1 -->
+      <label class="card-choice" for="c1" aria-label="Card 1" tabindex="0">
+        <div class="inner">
+          <div class="face front" aria-hidden="true"></div>
+          <div class="face back">
+              <h3>Card 1</h3>
+            <p>Thank you for opening paths with your patience and your voice. Every lesson leaves a mark. 🌟</p>
+            <p>May today return in love everything you sow.</p>
+          </div>
+        </div>
+      </label>
+
+      <!-- Card 2 -->
+      <label class="card-choice" for="c2" aria-label="Card 2" tabindex="0">
+        <div class="inner">
+          <div class="face front" aria-hidden="true"></div>
+          <div class="face back">
+            <h3>Card 2</h3>
+            <p>Your way of teaching inspires confidence and curiosity. Thank you for believing in us. ✨</p>
+            <p>May life bring you creativity and joy in every step.</p>
+          </div>
+        </div>
+      </label>
+
+      <!-- Card 3 -->
+      <label class="card-choice" for="c3" aria-label="Card 3" tabindex="0">
+        <div class="inner">
+          <div class="face front" aria-hidden="true"></div>
+          <div class="face back">
+            <h3>Card 3</h3>
+            <p>Thank you for holding space with presence and empathy. Teaching is also caring. 💖</p>
+            <p>May you receive the same light you give.</p>
+          </div>
+        </div>
+      </label>
+    </section>
+
+  </main>
+</body>
+</html>
